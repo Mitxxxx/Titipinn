@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titipin | Mau apa? Titipin aja!</title>
+<meta name="description" content="Titipin: jasa pengantaran makanan. Mau apa? Titipin aja!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#produk">Lewati ke menu</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#beranda" class="logo" aria-label="Titipin, beranda"><img src="images/logo.jpg" alt="" width="64" height="40">TITIP<span>IN</span></a>
+    <nav id="menu" class="links" aria-label="Utama">
+      <a href="#produk">Menu Pilihan</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="nav-act">
+      <button class="cart-btn" id="openCart" aria-label="Buka keranjang">Keranjang <b id="cartCount">0</b></button>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow">Antar makanan · Titip beli · Cepat sampai</p>
+      <h1>MAU APA?<br><em>TITIPIN AJA!</em></h1>
+      <p class="lead">Pilih makanan favoritmu, masukkan ke keranjang, lalu kirim pesanan lewat WhatsApp. Kurir Titipin yang urus sisanya.</p>
+      <div class="cta">
+        <a class="btn primary" href="#produk">Pesan Makanan</a>
+        <a class="btn ghost" href="#kategori">Lihat Kategori</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"><img src="images/logo.jpg" alt="" width="400" height="400"></div>
+      <span class="tag t1">Pesan lewat WhatsApp</span>
+      <span class="tag t2">Kurir antar ke pintu</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="produk">
+  <div class="wrap">
+    <p class="eyebrow">Menu pilihan</p>
+    <h2>YANG LAGI <em>DICARI.</em></h2>
+    <p class="sub" id="filterInfo">Menampilkan semua menu. Harga contoh, sesuaikan di script.js.</p>
+    <div class="promos"><div id="promoChips" class="chips" role="group" aria-label="Voucher diskon"></div>
+      <p class="pnote">Ketuk voucher untuk memasang. Diskon dihitung di keranjang, maksimal 50%.</p></div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <p id="empty" class="empty" hidden>Belum ada menu di kategori ini.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="kategori">
+  <div class="wrap">
+    <p class="eyebrow">Kategori</p>
+    <h2>PILIH <em>SELERA.</em></h2>
+    <div class="cats" id="cats" role="group" aria-label="Filter kategori"></div>
+  </div>
+</section>
+
+<section class="sec" id="tentang">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Tentang Titipin</p>
+      <h2>SATU CHAT,<br>SEMUA <em>TERANTAR.</em></h2>
+    </div>
+    <div class="about-txt">
+      <p>Titipin adalah jasa pengantaran makanan. Kamu cukup pilih menu, kami yang antar sampai tujuan.</p>
+      <p>Tidak ada aplikasi yang perlu diunduh. Pesanan dikirim lewat WhatsApp, lalu kurir terdekat memprosesnya.</p>
+      <!-- TODO: ganti dengan cerita, tahun berdiri, dan area layanan Titipin yang sebenarnya -->
+      <ul class="steps">
+        <li><b>1</b> Pilih menu dan masukkan ke keranjang</li>
+        <li><b>2</b> Isi alamat, kirim lewat WhatsApp</li>
+        <li><b>3</b> Tunggu kurir mengantar pesananmu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div class="band">
+    <h2>MAU APA? <em>TITIPIN AJA!</em></h2>
+    <p>Ada yang mau dititip hari ini? Chat kami sekarang.</p>
+    <a class="btn light" id="waMain" href="#">Chat WhatsApp</a>
+  </div>
+  <div class="wrap foot">
+    <div><div class="logo"><img src="images/logo.jpg" alt="" width="64" height="40">TITIP<span>IN</span></div><p>Jasa pengantaran makanan.</p></div>
+    <div><h3>Jelajah</h3><a href="#produk">Menu Pilihan</a><a href="#kategori">Kategori</a><a href="#tentang">Tentang</a></div>
+    <div><h3>Kontak</h3><a id="waFoot" href="#">WhatsApp</a></div>
+  </div>
+  <div class="wrap copy"><span>© <span id="yr">2026</span> Titipin. Hak cipta dilindungi.</span></div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-label="Keranjang" aria-hidden="true">
+  <div class="d-head"><h2>Keranjang</h2><button id="closeCart" aria-label="Tutup keranjang">Tutup</button></div>
+  <ul id="items" class="items"></ul>
+  <p id="cartEmpty" class="empty">Keranjang masih kosong. Pilih menu dulu, ya.</p>
+  <div class="d-foot">
+    <label for="vcode">Kode voucher</label>
+    <div class="vrow"><input id="vcode" type="text" placeholder="Contoh: HEMAT10" autocomplete="off"><button type="button" class="btn ghost" id="vapply">Pakai</button></div>
+    <p id="vmsg" class="vmsg" role="status"></p>
+    <dl class="sum"><div><dt>Subtotal</dt><dd id="sub">Rp0</dd></div><div id="discRow" hidden><dt id="discLbl">Diskon</dt><dd id="disc">-Rp0</dd></div><div class="total"><dt>Total</dt><dd id="total">Rp0</dd></div></dl>
+    <fieldset class="pay"><legend>Metode pembayaran</legend>
+      <label class="po"><input type="radio" name="pay" value="cod" checked> Bayar di tempat (tunai)</label>
+      <label class="po"><input type="radio" name="pay" value="qris"> QRIS (e-wallet dan m-banking)</label></fieldset>
+    <label for="addr">Alamat antar</label>
+    <textarea id="addr" rows="2" placeholder="Contoh: Jl. Mawar No. 5, dekat masjid"></textarea>
+    <p id="err" class="err" role="alert" hidden></p>
+    <button class="btn primary full" id="checkout">Kirim Pesanan via WhatsApp</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<dialog id="picker" aria-labelledby="pkTitle">
+  <div class="pk-head"><h2 id="pkTitle"></h2><button id="pkClose" aria-label="Tutup pilihan tempat makan">Tutup</button></div>
+  <p class="pk-note">Urut dari yang terdekat. Jarak dihitung dari titik pesan kamu.</p>
+  <ul id="pkList" class="pk-list"></ul>
+</dialog>
+<dialog id="qrisDlg" aria-labelledby="qrTitle">
+  <div class="pk-head"><h2 id="qrTitle">Bayar dengan QRIS</h2></div>
+  <p class="qr-total" id="qrTotal"></p>
+  <p class="pk-note" id="qrName"></p>
+  <div class="qr-box" id="qrBox"></div>
+  <p class="pk-note" id="qrNote"></p>
+  <ol class="qr-steps"><li>Buka e-wallet atau m-banking, pilih Scan atau QRIS.</li><li>Scan kode di atas lalu selesaikan pembayaran.</li><li>Tekan tombol di bawah, lalu kirim bukti bayar lewat WhatsApp.</li></ol>
+  <div class="qr-act"><button class="btn primary full" id="qrisPaid">Saya sudah bayar, kirim ke WhatsApp</button><button class="btn ghost full" id="qrisCancel">Batal</button></div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
